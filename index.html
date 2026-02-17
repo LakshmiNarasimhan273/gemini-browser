@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Entri Browser</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: sans-serif;
+        }
+
+        .browser-window {
+            border: 1px solid #d0d7de;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            background: white;
+        }
+
+        .browser-header {
+            background: #e8eaed;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #ff5f57;
+            border-radius: 50%;
+        }
+
+        .dot.yellow {
+            background: #ffbd2e;
+        }
+
+        .dot.green {
+            background: #28c840;
+        }
+
+        .browser-toolbar {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+
+        #result {
+            padding: 15px;
+            min-height: 200px;
+            background: #ffffff;
+            border-top: 1px solid #e1e4e8;
+            white-space: pre-line;
+            font-size: 0.95rem;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body class="container py-5">
+
+    <h3 class="mb-4 text-center fw-semibold">Gemini Smart Browser</h3>
+
+    <div class="browser-window">
+
+        <!-- Fake browser tab controls -->
+        <div class="browser-header">
+            <div class="dot"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <!-- URL bar / Input area -->
+        <div class="browser-toolbar">
+            <div class="input-group">
+                <input id="userInput" type="text" class="form-control" placeholder="Type a topic (e.g., API, compiler)">
+                <button id="askGemini" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                        class="bi bi-search" viewBox="0 0 16 16">
+                        <path
+                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Response display -->
+        <div id="result" class=""></div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
